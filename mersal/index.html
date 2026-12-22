@@ -1,202 +1,215 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>مرسال LiftGlo</title>
-<meta name="claude:search" content="Arabic right-to-left outreach queue for a UGC creator campaign. Shows one creator at a time with a ready message, opens WhatsApp or TikTok, and tracks replies, price negotiation, approval, video and publishing. Has a form to add a creator by TikTok link, a list of suggested creators, an editable first message, and saving on this device. Similar to a light CRM or sales dialer.">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700&display=swap">
 <style>
-:root{--bg:#fff;--ink:#2a0f19;--soft:#fbe6ec;--line:#e3bfca;--dim:#74515d;--top:#7a1f3d;--go:#7a1f3d;--goink:#fff}
-@supports(color:light-dark(#fff,#000)){:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0d13);--ink:light-dark(#2a0f19,#fbeaf0);--soft:light-dark(#fbe6ec,#35161f);--line:light-dark(#e3bfca,#5c2d3b);--dim:light-dark(#74515d,#cfa5b2);--top:#7a1f3d;--go:light-dark(#7a1f3d,#f08fae);--goink:light-dark(#fff,#2a0f19)}}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#f7eff2;--card:#fff;--ink:#2a0f19;--soft:#fbe6ec;--line:#ead3da;--dim:#74515d;--go:#7a1f3d}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Alexandria,Tahoma,sans-serif;overflow-x:clip}
-.w{max-width:760px;margin:auto;padding-inline:16px}
-header{background:var(--top);color:#fff;padding-block:20px 0}
-h1{font-size:32px;line-height:1.1;margin:0}header p{margin:6px 0 14px}
-nav{display:flex;gap:4px;overflow-x:auto}
-nav button{flex:none;background:none;color:#fff;border:0;border-radius:10px 10px 0 0;padding:0 12px}
-nav button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:700}
-button,.b,input,select,textarea{font:inherit;min-height:44px;border-radius:10px}
-button,.b{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;cursor:pointer;text-decoration:none;text-align:center;display:inline-flex;align-items:center;justify-content:center}
-.go{background:var(--go);color:var(--goink);border-color:var(--go);font-weight:700}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Alexandria,Tahoma,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+main{max-width:640px;margin:auto;padding:20px 16px}
+h1{font-size:26px;line-height:1.3;margin:0;overflow-wrap:anywhere}h2{font-size:18px;margin:0}p{margin:4px 0}
+.dim{color:var(--dim);font-size:14px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-top:14px}
+button,.b,input,select,textarea{font:inherit;min-height:46px;border-radius:12px}
+button,.b{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 14px;cursor:pointer;text-decoration:none;text-align:center}
+.go{background:var(--go);color:#fff;border-color:var(--go);font-weight:700}.full{width:100%;margin-top:10px}.big{min-height:54px;font-size:17px}
+.txt{border:0;background:none;color:var(--go);padding:6px 0;font-weight:500}
 :focus-visible{outline:3px solid #e58aa6;outline-offset:2px}
-input,select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 12px}
-textarea{line-height:1.7;resize:vertical;background:var(--soft);min-height:190px}
-label{display:block;font-size:14px;color:var(--dim)}
-#card{padding-block:20px}h2{font-size:28px;line-height:1.2;margin:0;overflow-wrap:anywhere}
-.meta{color:var(--dim);margin:4px 0 12px}.warn{background:#ffd9a8;color:#40210a;padding:10px 14px;border-radius:10px;margin:0 0 12px}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}.big{min-height:56px;font-size:18px}
-.sg{border-top:1px solid var(--line);padding-block:14px}.sg p{margin:2px 0}#sync button{background:none;color:#fff;border-color:#fff}h3+p{margin-top:0}
-.f{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}
-section.lst{background:var(--soft);padding-block:20px}h3{margin:0 0 10px;font-size:20px}
-#list button{width:100%;justify-content:space-between;gap:10px;margin-top:6px;text-align:start}#list small{color:var(--dim);flex:none}
-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:0}dt{font-size:14px;color:var(--dim)}dd{margin:0;font-size:28px;font-weight:700;line-height:1.2}
-#toast{position:fixed;inset-inline:16px;bottom:16px;max-width:480px;margin:auto;background:#2a0f19;color:#fff;border:1px solid #cfa5b2;border-radius:12px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-#toast button{background:none;color:#ffb9cd;border:0;font-weight:700}#log{font-size:14px;color:var(--dim);padding-inline-start:18px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 12px}
+textarea{line-height:1.8;resize:vertical;min-height:190px;background:var(--soft);border-color:var(--soft)}
+label{display:block;font-size:14px;color:var(--dim);margin-top:10px}label input,label textarea{color:var(--ink);font-size:16px;margin-top:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.g2 label{margin:0}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.n{background:var(--soft);color:var(--go);border-radius:99px;padding:0 11px;font-weight:700;font-size:15px}
+.p{width:100%;justify-content:space-between;gap:10px;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0;text-align:start;background:none}
+.p b{font-weight:500;overflow-wrap:anywhere}.p small{color:var(--dim);flex:none;font-size:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chips button{flex:none;border-radius:99px;min-height:42px;font-size:14px}
+[aria-pressed=true]{background:var(--go);color:#fff;border-color:var(--go)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:14px 0 0;padding:0;list-style:none;font-size:12px;color:var(--dim);text-align:center}
+.steps li{border-top:4px solid var(--line);padding-top:4px}.steps .on{border-color:var(--go);color:var(--ink)}.steps .now{font-weight:700}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--go)}
+.warn{background:#ffe3bd;color:#40210a;padding:10px 14px;border-radius:12px;margin-top:12px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}summary::before{content:"+";margin-inline-end:8px;color:var(--go);font-weight:700}details[open]>summary::before{content:"−"}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0 0}dt{font-size:14px;color:var(--dim)}dd{margin:0;font-size:24px;font-weight:700;line-height:1.3}
+#nav{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:2}
+#nav button{flex:1;max-width:150px;border:0;color:var(--dim)}#nav [aria-pressed=true]{background:var(--soft);color:var(--go);font-weight:700}
+#toast{position:fixed;inset-inline:16px;bottom:calc(76px + env(safe-area-inset-bottom));max-width:480px;margin:auto;background:#2a0f19;color:#fff;border-radius:14px;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:3}
+#toast button{background:none;color:#ffb9cd;border:0;font-weight:700}#log{font-size:14px;color:var(--dim);padding-inline-start:18px;margin:0}
 </style></head><body>
-<header><div class="w"><h1>مرسال LiftGlo</h1><p id="today">جارٍ التحميل…</p><p id="sync" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span></span></p><nav id="tabs" aria-label="المراحل"></nav></div></header>
-<main><div class="w" id="card"></div>
-<section class="lst"><div class="w"><h3>القائمة</h3><input id="q" type="search" placeholder="ابحث بالاسم أو الرقم" aria-label="بحث"><div id="list"></div></div></section>
-<div class="w" style="padding-block:24px"><h3>أرقام الحملة</h3><dl id="kpi"></dl><div class="row"><button id="tsv">نسخ الجدول كاملًا</button></div></div></main>
+<main id="app"></main>
+<nav id="nav" aria-label="الأقسام"></nav>
 <div id="toast" role="status" hidden><span></span><button>تراجع</button></div>
-<script type="application/json" id="people">[]</script>
 <script>{
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DAY=864e5,LIMIT=15,LS='mersal-v1';
 const ST={todo:'جاهز للإرسال',sent:'بانتظار الرد',nego:'تفاوض',pending:'بانتظار اعتمادك',approved:'معتمد',order:'طلب المنتج',video:'مراجعة الفيديو',ready:'الفيديو معتمد',done:'منشور',no:'لم يتم'};
-const TABS=[['send','للإرسال'],['add','إضافة واقتراحات'],['sent','بانتظار الرد'],['nego','تفاوض'],['pending','اعتماد السعر'],['work','التنفيذ'],['all','الكل']];
-const DAY=864e5;const SID='',SV='Google Sheets',SG=[];let mcp=null,hide={},tpl='',form={},busy={},ver={};
-let C=[],P={},db=null,ready=false,tab='send',cur=null,draft={},undo=null,tt;
-const p=c=>({stage:'todo',phone:c.phone,link:c.link,...P[c.id]});
-const due=c=>{const x=p(c);return x.stage==='todo'||x.stage==='sent'&&(x.count||0)<3&&Date.now()-x.sentAt>2*DAY};
-const inTab=(c,t)=>{const s=p(c).stage;return t==='all'||(t==='send'?due(c):t==='work'?['approved','order','video','ready','done'].includes(s):s===t)};
-const items=t=>t==='add'?[]:C.filter(c=>inTab(c,t)).sort((a,b)=>!!p(b).phone-!!p(a).phone||a.row-b.row);
-const num=v=>{const n=parseFloat(String(v??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬]/g,''));return isFinite(n)?n:null};
-const tel=v=>{let d=String(v||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').replace(/^00/,'');if(/^0?5\d{8}$/.test(d))d='966'+d.replace(/^0/,'');return /^\d{10,15}$/.test(d)?d:''};
-const FIRST=[`هلا {الاسم}، معك فريق LiftGlo للعناية بالبشرة.
-
-عجبنا محتواك، وحابين نتعاون معك في فيديو UGC عن جهازنا.
-
-كم سعرك للفيديو الواحد مع النشر في حسابك؟`,`مرحبا {الاسم}، نتواصل معك من LiftGlo.
-
-ندور صناع محتوى يجربون جهازنا للعناية بالبشرة، وأسلوبك مناسب لنا.
-
-لو يناسبك التعاون، كم سعرك لفيديو واحد مع النشر؟`,`السلام عليكم {الاسم}، معك LiftGlo.
-
-شفنا محتواك وودنا نتعاون معك في فيديو تجربة لجهاز العناية بالبشرة.
-
-هل عندك اهتمام؟ وكم سعرك للفيديو الواحد؟`];
-function msg(c){const x=p(c),wa=!!x.phone,i=c.row%3,hi=['هلا','مرحبا','السلام عليكم'][i]+' '+c.name;
- const ask=wa?'':'\n\nوإذا يناسبك نكمل على الواتساب، أرسل لنا رقمك هنا.';
- if(x.stage==='nego'){const o=num(x.offer);return o!=null?[`شكرًا لك، محتواك يعجبنا فعلًا.\n\nميزانيتنا لهذا التعاون بحدود ${o} ريال${x.out?' مقابل '+x.out:''}. هل يناسبك؟\n\nوالاعتماد النهائي يكون بعد موافقة الإدارة.`,`يعطيك العافية على التوضيح.\n\nهل فيه مجال نوصل إلى ${o} ريال${x.out?' مقابل '+x.out:''}؟ وبعد ردك أرفعه للإدارة للاعتماد.`][i%2]:`شكرًا على ردك.\n\nممكن توضح لنا السعر شامل ماذا؟ عدد الفيديوهات، والنشر في حسابك، وكود الترويج (Spark code).`}
- if(x.stage==='pending')return `شكرًا لك، وصلنا آخر سعر. نرفعه للإدارة ونرجع لك بالتأكيد.`;
- if(x.stage==='approved')return `أبشرك، تم اعتماد التعاون بمبلغ ${x.last} ريال${x.out?' مقابل '+x.out:''}.\n\nنرسل لك الآن خطوات طلب المنتج.`;
- if(x.stage==='order')return `هلا ${c.name}، حبينا نتطمن: هل وصلك المنتج؟ ومتى تتوقع يكون الفيديو جاهز؟ نحتاج نراجعه قبل النشر.`;
- if(x.stage==='video')return `وصلنا الفيديو، شكرًا لك. نراجعه ونرجع لك قبل النشر.`;
- if(x.stage==='ready')return `الفيديو معتمد وجاهز للنشر. بعد النشر أرسل لنا رابط الفيديو وكود الترويج (Spark code).`;
- if(x.stage==='sent'||c.kind==='remind')return `${hi}، معك فريق LiftGlo.\n\nأرسلنا لك سابقًا بخصوص تعاون لمنتجنا. هل عندك اهتمام؟ وإذا الوقت غير مناسب، عادي جدًا، يكفينا ردك.${ask}`;
- if(c.kind==='follow')return `${hi}، معك فريق LiftGlo.\n\nنتابع معك بخصوص تعاوننا. ممكن تعطينا آخر مستجد من طرفك؟${ask}`;
- if(c.type==='طبيب')return `السلام عليكم ${c.name}، معك فريق LiftGlo، علامة تهتم بأجهزة العناية بالبشرة.\n\nاطلعنا على محتواك ويهمنا التعاون معك في محتوى عن منتجنا. هل تستقبل تعاونات حاليًا؟ وكم السعر لفيديو واحد؟${ask}`;
- if(tpl)return tpl.replaceAll('{الاسم}',c.name)+ask;
- return FIRST[i].replaceAll('{الاسم}',c.name)+ask}
-const chain={},FL=['phone','link','stage','first','offer','last','out','orderNo','video','code','note'];
-function save(c,ch,ev){const old=P[c.id],n={...p(c),...ch};if(ev)n.log=[...(n.log||[]),{t:Date.now(),e:ev}].slice(-60);
- n.upd=stamp();n.dirty=[...new Set([...(n.dirty||[]),...Object.keys(ch)])];P[c.id]=n;push(c.id);flush(c);return old}
-const revert=(c,old)=>{P[c.id]={...{phone:c.phone,link:c.link,stage:'todo'},...old,log:[...(old?.log||[]),{t:Date.now(),e:'تراجع عن آخر خطوة'}],upd:stamp(),dirty:FL};push(c.id);flush(c)};
-const LS='mersal-v1';let store={},okLS=true;try{store=JSON.parse(localStorage.getItem(LS)||'{}')}catch{okLS=false}
-const wr=(path,v)=>{store[path]=v;try{localStorage.setItem(LS,JSON.stringify(store))}catch{if(okLS)toast('المتصفح يمنع الحفظ هنا. سجّل التغييرات في الشيت.');okLS=false}return Promise.resolve();busy[path]=(busy[path]||0)+1;return chain[path]=(chain[path]||Promise.resolve()).then(()=>db.doc(path).set(v)).catch(()=>toast('لم يُحفظ آخر تغيير. تحقق من الاتصال وأعد المحاولة.')).finally(()=>busy[path]--)};
-const push=id=>wr('progress/'+id,JSON.parse(JSON.stringify(P[id])));
+const STEP={todo:0,sent:1,nego:2,pending:2,approved:3,order:3,video:4,ready:4,done:5,no:-1},OK=['approved','order','video','ready','done'];
+// ---------- messages
+const ASK='\n\nوإذا يناسبك نكمل على الواتساب، أرسل لنا رقمك هنا 🤍';
+const T={
+first1:['الرسالة الأولى (نص 1)','هلا {الاسم} 🤍\nمعك فريق LiftGlo ✨\n\nشفنا محتواك وحبّينا أسلوبك مرة! 😍\n\nودّنا نهديك جهازنا للعناية بالبشرة 🎁 ومقابله فيديو UGC بأسلوبك.\n\nيناسبك نتعاون؟ 🌸'],
+first2:['الرسالة الأولى (نص 2)','يا هلا {الاسم} 🌸\n\nمعك فريق LiftGlo، ومن المعجبين بمحتواك 🤍\n\nعندنا جهاز للعناية بالبشرة ونحس يناسب محتواك ✨ نرسله لك هدية 🎁 وتشاركنا تجربتك في فيديو UGC.\n\nوش رأيك؟ 😍'],
+first3:['الرسالة الأولى (نص 3)','مساء الورد {الاسم} 🌷\n\nمعك LiftGlo ✨ محتواك لطيف وقريب من القلب 🤍\n\nحابين نتعاون معك: جهازنا للعناية بالبشرة هدية لك 🎁 مقابل فيديو UGC من تصويرك 🎥\n\nنرسل لك التفاصيل؟'],
+doctor:['الرسالة الأولى للأطباء','السلام عليكم {الاسم} 🌷\n\nمعك فريق LiftGlo للعناية بالبشرة. نقدّر محتواك وطريقتك في إيصال المعلومة 🤍\n\nيسعدنا نرسل لك جهازنا للاطلاع عليه، وإذا ناسبك نتعاون في فيديو عنه.\n\nهل تستقبل تعاونات حاليًا؟'],
+follow:['متابعة شخص تواصلنا معه من قبل','هلا {الاسم} 🤍\nمعك فريق LiftGlo ✨\n\nحبّينا نتابع معك بخصوص تعاوننا 🌸 وش آخر المستجدات من طرفك؟'],
+remind:['تذكير لطيف','هلا {الاسم} 🌸\n\nمعك فريق LiftGlo، أرسلنا لك سابقًا بخصوص التعاون ✨\n\nللحين حابين نشوف جهازنا بأسلوبك 😍 يناسبك؟\n\nوإذا الوقت ما يناسب، عادي جدًا 🤍'],
+gift:['وافق: طلب بيانات التوصيل','يا سلام، سعيدين بتعاونك معنا! 😍🤍\n\nعشان نرسل لك الجهاز 🎁 نحتاج:\n📍 الاسم والعنوان\n📱 رقم الجوال\n\nوالمطلوب: {المخرجات} 🎥\nونراجع الفيديو معك قبل النشر ✨'],
+price:['اسأل عن السعر','أكيد، نتفهّم هالشي ونقدّر شغلك 🤍\n\nكم سعرك لـ{المخرجات}؟\n\nوهل يشمل النشر في حسابك وكود الإعلان (Spark code)؟ ✨'],
+offer:['اعرض سعرك','شكرًا لك على التوضيح 🌸\n\nميزانيتنا لهذا التعاون بحدود {العرض} ريال مقابل {المخرجات}، والجهاز هدية لك 🎁\n\nيناسبك؟ وبعد ردك نرفعه للاعتماد النهائي 🤍'],
+lower:['اطلب تخفيض','يعطيك العافية 🤍 محتواك يستاهل والله ✨\n\nبس السعر أعلى من ميزانيتنا الحالية 🙏 فيه مجال نوصل إلى {العرض} ريال، والجهاز هدية لك؟ 🎁\n\nونرفعه بعدها للاعتماد النهائي.'],
+sorry:['اعتذار لطيف','شكرًا لك من القلب على وقتك 🤍\n\nالسعر ما يناسب ميزانيتنا حاليًا، ويسعدنا نتعاون معك في فرصة قادمة 🌸'],
+hold:['استلمنا آخر سعر','تمام، وصلنا 🤍\n\nنرفعه للاعتماد ونرجع لك بأقرب وقت ✨'],
+paid:['اعتُمد السعر: طلب بيانات التوصيل','أبشرك، تم اعتماد التعاون 🎉🤍\n\n💰 {السعر} ريال\n🎥 {المخرجات}\n\nعشان نرسل لك الجهاز 🎁 نحتاج الاسم والعنوان ورقم الجوال.\nونراجع الفيديو معك قبل النشر ✨'],
+arrive:['اسأل عن المنتج والفيديو','هلا {الاسم} 🌸\n\nنتطمّن عليك، وصلك الجهاز؟ 🎁\n\nومتى تتوقع يجهز الفيديو؟ متحمسين نشوفه 😍'],
+got:['وصلنا الفيديو','وصلنا الفيديو، يعطيك العافية 😍🤍\n\nنراجعه ونرجع لك قبل النشر ✨'],
+edit:['الفيديو يحتاج تعديل','الفيديو حلو ويعطيك العافية 🤍\n\nنحتاج تعديل بسيط قبل النشر:\n- \n\nوشكرًا لك مقدمًا 🌸'],
+pub:['الفيديو معتمد: انشر','الفيديو معتمد وجاهز للنشر 🎉😍\n\nبعد النشر أرسل لنا رابط الفيديو وكود الإعلان (Spark code) 🤍'],
+thanks:['شكر بعد النشر','شكرًا لك على هالإبداع 😍🤍\n\nسعدنا بالتعاون معك، ونتطلع للقادم ✨']};
+let store={},okLS=true;const readLS=()=>{try{store=JSON.parse(localStorage.getItem(LS)||'{}')}catch{store={};okLS=false}};
+let C=[],P={},TT={},view='today',arg='',filter='all',q='',draft={},pick={},opened={},undo=null,tt,more={},addText='',result='';
+const put=(path,v)=>{if(v===undefined)delete store[path];else store[path]=v;try{localStorage.setItem(LS,JSON.stringify(store))}catch{if(okLS)setTimeout(()=>toast('المتصفح يمنع الحفظ. سجّل التغييرات في الشيت.'),50);okLS=false}};
+const hydrate=()=>{C=[];P={};TT={};for(const [k,v] of Object.entries(store)){const id=k.split('/')[1];if(k.startsWith('people/'))C.push({...v,id});if(k.startsWith('progress/'))P[id]=v;if(k==='settings/texts')TT=v;if(k==='settings/first'&&v.text)TT={first1:v.text,first2:v.text,first3:v.text,...TT}}C.sort((a,b)=>a.row-b.row)};
+const p=c=>({stage:'todo',phone:c.phone,link:c.link,...P[c.id]}),get=id=>C.find(c=>c.id===id);
+const dig=v=>String(v??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const num=v=>{const n=parseFloat(dig(v).replace(/[,٬]/g,''));return isFinite(n)?n:null};
+const tel=v=>{let d=dig(v).replace(/\D/g,'').replace(/^00/,'');if(/^0?5\d{8}$/.test(d))d='966'+d.replace(/^0/,'');return /^\d{10,15}$/.test(d)?d:''};
+const options=c=>{const x=p(c),s=x.stage,f=c.type==='طبيب'?'doctor':'first'+(c.row%3+1);return s==='todo'?(c.kind==='follow'?['follow',f]:c.kind==='remind'?['remind',f]:[f,...['first1','first2','first3'].filter(k=>k!==f)]):s==='sent'?['remind']:s==='nego'?(num(x.offer)!=null?['offer','lower','price','sorry']:['price','offer','lower','sorry']):s==='pending'?['hold']:s==='approved'?[x.deal==='paid'?'paid':'gift']:s==='order'?['arrive','edit']:s==='video'?['got','edit']:s==='ready'?['pub']:s==='done'?['thanks']:['sorry']};
+const key=c=>{const o=options(c);return o.includes(pick[c.id])?pick[c.id]:o[0]};
+const msg=(c,k=key(c))=>{const x=p(c);return (TT[k]??T[k][1]).replaceAll('{الاسم}',c.name).replaceAll('{العرض}',x.offer||'____').replaceAll('{السعر}',x.last||'____').replaceAll('{المخرجات}',x.out||'فيديو UGC واحد')+(!x.phone&&['todo','sent'].includes(x.stage)?ASK:'')};
+// ---------- journey
+const at=x=>x.at||x.sentAt||x.approvedAt||(x.log?.length?x.log[x.log.length-1].t:0);
+function bucket(c){const x=p(c),s=x.stage,old=d=>Date.now()-at(x)>d*DAY;
+ if(s==='done'||s==='no')return'end';if(s==='pending'||s==='video')return'decide';
+ if(x.remindAt)return x.remindAt>Date.now()?'wait':'late';
+ if(s==='todo')return'fresh';if(s==='sent')return old(2)?'late':'wait';
+ if(s==='nego'||s==='ready')return !x.wait?'mine':old(2)?'late':'wait';
+ if(s==='approved')return'mine';
+ return (x.dueDate?Date.now()>new Date(x.dueDate+'T23:59:59').getTime():old(5))?'late':'wait'}
+const B={decide:['تحتاج قرارك','اعتماد سعر أو فيديو'],mine:['دورك ترد عليهم','ينتظرون رسالة منك'],late:['تأخروا، ذكّرهم','مرّ وقت بدون جديد'],fresh:['رسالة أولى','لم نراسلهم بعد']};
+const inB=b=>C.filter(c=>bucket(c)===b).sort((a,z)=>b==='fresh'?!!p(z).phone-!!p(a).phone||a.row-z.row:at(p(a))-at(p(z)));
+const sentToday=()=>{const d=new Date().setHours(0,0,0,0);return C.reduce((a,c)=>a+(p(c).log||[]).filter(l=>l.t>=d&&l.e.startsWith('أُرسلت')).length,0)};
 const pad=n=>String(n).padStart(2,'0'),stamp=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-const T1="'القائمة'!",enc=v=>v==null||v===''?'':typeof v==='number'?v:"'"+v;
-async function gs(tool,input){let d=(await mcp.callTool(SV,tool,{spreadsheetId:SID,...input})).payload;if(typeof d==='string')try{d=JSON.parse(d)}catch{}return d?.content?.values?d.content:d||{}}
-let Q=Promise.resolve(),last='';
-function status(t,btn){$('#sync').innerHTML=`<span></span>${btn?'<button id="syncb">مزامنة الآن</button>':''}`;$('#sync span').textContent=t}
-const waiting=()=>C.filter(c=>P[c.id]?.dirty?.length);
-const why=e=>e?.code==='server_not_connected'?'وصّل Google Sheets من إعدادات Claude':'لم تكتمل المزامنة';
-function flush(c){if(!mcp)return;Q=Q.then(()=>one(c)).then(()=>{const n=waiting().length;status(n?`${n} بانتظار المزامنة`:'محدّث '+stamp().slice(11),n)}).catch(e=>status(`${why(e)}، ${waiting().length} بانتظار المزامنة`,true))}
-async function one(c){const x=P[c.id];if(!x?.dirty?.length)return;const d=x.dirty;
- const ids=((await gs('get_values',{range:T1+'S2:S'})).values||[]).map(r=>r[0]);let k=ids.indexOf(c.id),fresh=k<0;
- if(fresh){const A=((await gs('get_values',{range:T1+'A2:S'})).values||[]);k=0;A.forEach((r,i)=>{if(r.some((z,j)=>j!==14&&z))k=i+1})}
- const n=k+2,f=(key,val)=>fresh||d.includes(key)?enc(val):null,N=z=>num(z)??'';
- await gs('update_values',{range:`${T1}A${n}:S${n}`,values:[[fresh?enc(c.name):null,fresh?enc(c.type):null,f('link',x.link),f('phone',x.phone?'+'+x.phone:''),f('stage',ST[x.stage]),f('first',N(x.first)),f('offer',N(x.offer)),f('last',N(x.last)),f('out',x.out),f('orderNo',x.orderNo),f('video',x.video),f('code',x.code),f('note',x.note),enc(msg(c)),null,enc(x.upd),null,null,fresh?enc(c.id):null]]});
- const L=(x.log||[]).filter(l=>l.t>(x.lt||0));if(L.length)await gs('append_values',{range:"'السجل'!A1",values:L.map(l=>[enc(stamp(new Date(l.t))),enc(c.name),enc(l.e)])});
- const now=P[c.id];now.lt=L.length?L[L.length-1].t:x.lt||0;if(now===x)now.dirty=[];push(c.id)}
-const KEY=Object.fromEntries(Object.entries(ST).map(([k,v])=>[v,k]));
-async function pull(){const R=(await gs('get_values',{range:T1+'A2:S'})).values||[];
- for(const [i,r] of R.entries()){let id=r[18],link=r[2]||'';if(!id&&!/^https:\/\//.test(link))continue;
-  if(!id){id='s'+Date.now().toString(36)+i;await gs('update_values',{range:`${T1}S${i+2}`,values:[[id]]})}
-  let c=C.find(x=>x.id===id);if(!c)C.push(c={id,row:200+i,kind:'new',phone:'',link:'',flag:'',price:null});
-  c.name=r[0]||handle(link)||'بدون اسم';c.type=r[1]||'UGC';const x=P[id],d=x?.dirty||[];
-  const v={link,phone:tel(r[3]),stage:KEY[r[4]]||'todo',first:r[5]||'',offer:r[6]||'',last:r[7]||'',out:r[8]||'',orderNo:r[9]||'',video:r[10]||'',code:r[11]||'',note:r[12]||''};
-  for(const k of ['first','offer','last'])v[k]=v[k]?String(num(v[k])??''):'';
-  const cur=p(c),ch={};for(const k of FL)if(!d.includes(k)&&(cur[k]||'')!==v[k])ch[k]=v[k];
-  if(Object.keys(ch).length){P[id]={...cur,...ch};push(id)}}}
-async function syncAll(){if(!mcp){status('غير متصل. التغييرات محفوظة في الصفحة',false);return}status('جارٍ المزامنة…');try{await pull();draw();status('محدّث '+stamp().slice(11));waiting().forEach(flush)}catch(e){status(why(e),true)}}
+function save(c,ch,ev){const old=P[c.id],n={...p(c),...ch,upd:stamp()};if(ev)n.log=[...(n.log||[]),{t:Date.now(),e:ev}].slice(-60);P[c.id]=n;put('progress/'+c.id,n);put('settings/changes',(store['settings/changes']||0)+1);return old}
+function restore(c,old){P[c.id]=old;if(!old)delete P[c.id];put('progress/'+c.id,old)}
+function toast(t,f){$('#toast span').textContent=t;undo=f;$('#toast button').hidden=!f;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,8000)}
+const go=(v,a='')=>{const h='#'+v+(a?'/'+a:'');if(location.hash===h)route();else location.hash=h};
+function act(c,ch,ev,next){const b=bucket(c),L=inB(b),i=L.indexOf(c),old=save(c,{at:Date.now(),remindAt:0,...ch},ev);delete draft[c.id];delete pick[c.id];delete opened[c.id];
+ toast(c.name+': '+ev,()=>{restore(c,old);$('#toast').hidden=true;go('p',c.id)});
+ if(next){const n=L.slice(i+1).concat(L.slice(0,i)).find(x=>bucket(x)===b);n?go('p',n.id):go('today')}else draw();scrollTo(0,0)}
+// ---------- adding
 const handle=l=>(String(l).match(/tiktok\.com\/@([\w.]+)/i)||[])[1]?.toLowerCase()||'';
-const same=(a,b)=>{const x=handle(a),y=handle(b);return x&&y?x===y:!!a&&a.split('?')[0]===String(b).split('?')[0]};
-function add(o){const l=o.link.trim();if(!/^https:\/\/([\w-]+\.)?tiktok\.com\//i.test(l)){toast('الصق رابط تيك توك كاملًا، يبدأ بـ https://');return false}
- const ph=o.phone?tel(o.phone):'';if(o.phone&&!ph){toast('الرقم غير صحيح. مثال: 05xxxxxxxx');return false}
- const d=C.find(c=>same(p(c).link,l)||ph&&p(c).phone===ph);if(d){toast('موجود في القائمة باسم '+d.name);return false}
- const name=(o.name||'').trim()||handle(l);if(!name){toast('هذا رابط مختصر، اكتب الاسم معه.');return false}
- const c={id:'n'+Date.now().toString(36)+Math.floor(Math.random()*1e3),row:300+C.length,name,type:o.type||'UGC',phone:ph,link:l,price:null,kind:'new',flag:''};
- C.push(c);wr('people/'+c.id,c);save(c,{stage:'todo'},'أُضيف للقائمة');toast('أُضيف '+name);return true}
-function tsv(t){const R=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const h=t[i];if(q){if(h==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=h}else if(h==='"'&&c==='')q=true;else if(h==='\t'){r.push(c);c=''}else if(h==='\n'){r.push(c);R.push(r);r=[];c=''}else if(h!=='\r')c+=h}r.push(c);R.push(r);return R}
-function load(t){const R=tsv(t),i0=R.findIndex(r=>r.includes('المعرّف')&&r.includes('الاسم'));if(i0<0){toast('انسخ جدول تبويب «القائمة» كاملًا مع سطر العناوين.');return}
- const H=R[i0],K=Object.fromEntries(Object.entries(ST).map(([k,v])=>[v,k])),n=v=>v&&num(v)!=null?String(num(v)):'';let add=0,up=0;
- R.slice(i0+1).forEach((r,i)=>{const g=h=>(r[H.indexOf(h)]||'').trim(),id=g('المعرّف')||'s'+i;if(!/^[\w-]+$/.test(id)||!g('الاسم'))return;
-  const m=g('الرسالة'),pr=num(g('السعر في شيت العمل')),l=g('حساب تيك توك'),old=C.find(c=>c.id===id);
-  const c={id,row:Number(g('السطر في DEC 26'))||200+i,name:g('الاسم'),type:g('النوع')||'UGC',phone:tel(g('رقم الواتساب')),link:/^https:\/\//.test(l)?l:'',price:pr,kind:pr!=null?'follow':m.includes('أرسلنا لك سابقًا')?'remind':'new',flag:l?'':'لا يوجد رابط صحيح لهذا الشخص.'};
-  if(old){Object.assign(old,c);up++}else{C.push(c);add++}wr('people/'+id,c);
-  if(!P[id]){P[id]={stage:K[g('الحالة')]||'todo',phone:c.phone,link:c.link,first:n(g('السعر الأول')),offer:n(g('السعر المعروض')),last:n(g('آخر سعر')),out:g('المخرجات'),orderNo:g('رقم الطلب'),video:g('رابط الفيديو'),code:g('Spark code'),note:g('ملاحظات')};push(id)}});
- form={};tab='send';cur=null;draw();toast(`أُضيف ${add} وحُدّث ${up}.`)}
-function addView(){const F=(k,t,h='')=>`<label>${t}<input id="a-${k}" data-k="${k}" value="${E(form[k])}" ${h}></label>`,S=SG.filter(g=>!hide[g.h]&&!C.some(c=>handle(p(c).link)===g.h));
- $('#card').innerHTML=`<h2>أضف صانع محتوى</h2><div style="margin-top:12px">${F('link','رابط تيك توك','dir="ltr" inputmode="url" placeholder="https://www.tiktok.com/@name"')}<div class="row">${F('name','الاسم (اختياري)')}${F('phone','الواتساب (اختياري)','inputmode="tel" dir="ltr"')}</div><div class="row"><button class="go big" data-n="add">أضفه للقائمة</button></div></div>
- <div class="f"><h3>أدخل القائمة من الشيت</h3><p class="meta">افتح تبويب «القائمة» في الشيت الخاص، حدّد الجدول كاملًا وانسخه، ثم الصقه هنا. تبقى الأسماء على جهازك ولا تُرفع للموقع.</p><textarea id="imp" aria-label="جدول القائمة" style="min-height:90px"></textarea><div class="row"><button class="go" data-n="imp">أدخل القائمة</button></div></div>
- <div class="f" hidden><h3>أسماء أقترحها (${S.length})</h3><p class="meta">من نتائج البحث، ولم أفتح حساباتهم. شاهد الحساب قبل الإضافة.</p>${S.map(g=>`<div class="sg"><b>${E(g.name)}</b> <span dir="ltr">@${E(g.h)}</span><p>${E(g.why)}.</p><p class="meta">${E(g.fit)}، المدينة: ${E(g.city)}</p><div class="row"><a class="b" target="_blank" rel="noopener" href="https://www.tiktok.com/@${E(g.h)}">شاهد الحساب</a><button class="go" data-n="take" data-h="${E(g.h)}">أضفه</button><button data-n="hide" data-h="${E(g.h)}">لا يناسب</button></div></div>`).join('')||'<p>راجعت كل الاقتراحات. اطلب من Claude أسماء جديدة.</p>'}</div>
- <div class="f"><h3>نص الرسالة الأولى</h3><p class="meta">اكتب {الاسم} في مكان الاسم. طلب رقم الواتساب يُضاف تلقائيًا لمن ليس عنده رقم، ورسالة الأطباء تبقى كما هي.</p><textarea id="tpl" aria-label="نص الرسالة الأولى">${E(form.tpl??(tpl||FIRST[0]))}</textarea><div class="row"><button class="go" data-n="tpl">احفظ النص للجميع</button><button data-n="reset">ارجع للنصوص الثلاثة</button></div></div>`}
-async function setTpl(t){tpl=t;delete form.tpl;draft={};await wr('settings/first',{text:t});draw();toast('حُفظ نص الرسالة الأولى.');
- if(mcp)Q=Q.then(async()=>{const ids=((await gs('get_values',{range:T1+'S2:S'})).values||[]).map(r=>r[0]);if(ids.length)await gs('update_values',{range:`${T1}N2:N${ids.length+1}`,values:ids.map(i=>{const c=C.find(z=>z.id===i);return[c&&c.kind==='new'&&p(c).stage==='todo'?enc(msg(c)):null]})})}).catch(e=>status(why(e),true))}
-function toast(t,f){$('#toast span').textContent=t;undo=f;$('#toast button').hidden=!f;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,7000)}
-function act(c,ch,ev,next){const list=items(tab),k=list.findIndex(x=>x.id===c.id),old=save(c,ch,ev);delete draft[c.id];
- toast(c.name+': '+ev,()=>{revert(c,old);cur=c.id;$('#toast').hidden=true;draw()});
- if(next||!inTab(c,tab)){const n=list.filter(x=>x.id!==c.id&&inTab(x,tab));cur=(list.slice(k+1).find(x=>n.includes(x))||n[0])?.id}
- draw();if(next)scrollTo(0,0)}
-function card(){if(tab==='add')return addView();const c=C.find(x=>x.id===cur);if(!c){$('#card').innerHTML='<h2>لا يوجد أحد هنا الآن</h2><p class="meta">اختر مرحلة أخرى من الأعلى.</p>';return}
- const x=p(c),s=x.stage,m=draft[c.id]??msg(c),wa=x.phone,end=s==='done'||s==='no';
- const url=wa?`https://wa.me/${wa}?text=${encodeURIComponent(m)}`:/^https:\/\//.test(x.link||'')?x.link:'';
- const B=(a,t,g)=>`<button data-a="${a}" class="${g?'go':''}">${t}</button>`,F=(k,t,h='')=>`<label>${t}<input id="f-${k}" data-f="${k}" value="${E(k==='phone'&&x.phone?'+'+x.phone:x[k])}" ${h}></label>`;
- const N='inputmode="decimal"',L='dir="ltr"';
- $('#card').innerHTML=`<h2>${E(c.name)}</h2><p class="meta">${E(c.type)}، ${ST[s]}${c.price!=null?`، السعر في الشيت: ${c.price}${c.price===0?' (غير واضح)':' ريال'}`:''}${x.count?`، أُرسلت ${x.count} مرات`:''}. <a style="color:inherit" target="_blank" rel="noopener" href="${E(x.link||'#')}" ${x.link?'':'hidden'}>حساب تيك توك</a></p>
- ${c.flag&&!x.link?`<p class="warn">${E(c.flag)}</p>`:''}
- ${end?'':`<textarea id="msg" aria-label="نص الرسالة">${E(m)}</textarea><div class="row">${url?`<a id="open" class="b go big" target="_blank" rel="noopener" href="${E(url)}">${wa?'فتح واتساب بالرسالة':'نسخ الرسالة وفتح تيك توك'}</a>`:''}<button data-a="sent" class="big">أرسلتها، التالي</button></div>`}
- <div class="row">${s==='todo'||s==='sent'?B('reply','وصلني رد')+B('no','رفض أو غير مناسب')+B('skip','تخطّ الآن'):s==='nego'?B('final','هذا آخر سعر، أرفعه للاعتماد',1)+B('no','لم نتفق'):s==='pending'?B('approve',`أعتمد ${x.last||'—'} ريال`,1)+B('back','نكمل التفاوض')+B('no','أرفض السعر'):s==='approved'?B('order','بدأ طلب المنتج'):s==='order'?B('video','وصل الفيديو'):s==='video'?B('ready','أعتمد الفيديو',1)+B('redo','يحتاج تعديل'):s==='ready'?B('done','تم النشر',1):B('reopen','إعادة فتح')}</div>
- <div class="f"><div class="row">${F('phone','رقم الواتساب','inputmode="tel" '+L)}${F('first','أول سعر طلبه',N)}${F('last','آخر سعر',N)}${F('offer','السعر الذي أعرضه',N)}${F('out','المخرجات','placeholder="فيديو واحد مع النشر"')}${F('orderNo','رقم الطلب',L)}${F('video','رابط الفيديو',L)}${F('code','Spark code',L)}${F('link','رابط الحساب',L)}</div>
- <label style="margin-top:8px">ملاحظات<input id="f-note" data-f="note" value="${E(x.note)}"></label></div>
- ${x.log?.length?`<details><summary>سجل التحديثات</summary><ul id="log">${x.log.slice().reverse().map(l=>`<li>${new Date(l.t).toLocaleString('ar-SA-u-ca-gregory-nu-latn',{dateStyle:'short',timeStyle:'short'})}: ${E(l.e)}</li>`).join('')}</ul></details>`:''}`}
-function draw(){const L=items(tab);if(!C.some(c=>c.id===cur&&inTab(c,tab)))cur=L[0]?.id;
- $('#tabs').innerHTML=TABS.map(([k,t])=>`<button data-t="${k}" aria-pressed="${k===tab}">${t}${k==='add'?'':' '+items(k).length}</button>`).join('');
- const d0=new Date().setHours(0,0,0,0),n=C.reduce((a,c)=>a+(p(c).log||[]).filter(l=>l.t>=d0&&l.e.startsWith('أُرسلت')).length,0);
- $('#today').textContent=`أرسلت اليوم ${n}. الأفضل ألا تتجاوز 15 يوميًا على تيك توك.`;
- card();list();const s=x=>C.filter(c=>x.includes(p(c).stage)),ok=['approved','order','video','ready','done'];
- $('#kpi').innerHTML=[['إجمالي المؤثرين',C.length],['المهتمون',s(['nego','pending',...ok]).length],['المفاوضات',s(['nego']).length],['بانتظار اعتمادك',s(['pending']).length],['الميزانية المعتمدة',s(ok).reduce((a,c)=>a+(num(p(c).last)||0),0).toLocaleString('en')+' ريال'],['الطلبات المكتملة',s(['video','ready','done']).length],['فيديوهات منتظرة',s(['approved','order']).length],['فيديوهات منشورة',s(['done']).length]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}
-function list(){const q=$('#q').value.trim().toLowerCase(),L=(q?C.filter(c=>(c.name+p(c).phone).toLowerCase().includes(q)):tab==='add'?C:items(tab));
- $('#list').innerHTML=L.map(c=>`<button data-id="${c.id}"><span>${E(c.name)}</span><small>${p(c).phone?'واتساب':'تيك توك'}، ${ST[p(c).stage]}</small></button>`).join('')||'<p>لا نتائج.</p>'}
-const rows=()=>C.map(c=>{const x=p(c);return{'الاسم':c.name,'النوع':c.type,'الحساب':x.link||'','الواتساب':x.phone?'+'+x.phone:'','الحالة':ST[x.stage],'السعر الأول':x.first||'','آخر سعر':x.last||'','المخرجات':x.out||'','رقم الطلب':x.orderNo||'','رابط الفيديو':x.video||'','Spark code':x.code||'','ملاحظات':x.note||'','السعر في الشيت':c.price??'','الرسالة':msg(c)}});
+const same=(a,b)=>{const x=handle(a),y=handle(b);return x&&y?x===y:!!a&&!!b&&a.split('?')[0].replace(/\/$/,'')===b.split('?')[0].replace(/\/$/,'')};
+function addMany(t){const ok=[],dup=[],bad=[];
+ for(let line of t.split(/\n/).flatMap(l=>{const u=l.match(/(?:https?:\/\/)?(?:[\w-]+\.)?tiktok\.com\/\S+/gi)||[];return u.length>1?u:[l]})){line=line.trim();if(!line)continue;
+  let rest=dig(line),m=rest.match(/(?:https?:\/\/)?(?:[\w-]+\.)?tiktok\.com\/\S+/i),link='';
+  if(m){link='https://'+m[0].replace(/^https?:\/\//i,'');rest=rest.replace(m[0],' ')}else if(m=rest.match(/(?:^|\s)@([\w.]{2,})/)){link='https://www.tiktok.com/@'+m[1];rest=rest.replace(m[0],' ')}
+  let ph='';const f=rest.match(/\+?\d[\d\s-]{7,}\d/);if(f&&(ph=tel(f[0])))rest=rest.replace(f[0],' ');
+  if(!link&&!ph){bad.push(line);continue}
+  const d=C.find(c=>link&&same(p(c).link,link)||ph&&p(c).phone===ph);if(d){dup.push(d.name);continue}
+  rest=rest.replace(/[\t,،|]+/g,' ').replace(/\s+/g,' ').trim();
+  const name=rest&&rest.length<=30?rest:handle(link)||'حساب جديد '+(C.length+1),c={id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),row:300+C.length,name,type:'UGC',phone:ph,link,price:null,kind:'new',flag:''};
+  C.push(c);put('people/'+c.id,c);save(c,{stage:'todo'},'أُضيف للقائمة');ok.push(name)}
+ return{ok,dup,bad}}
+function tsv(t){const R=[];let r=[],c='',o=false;for(let i=0;i<t.length;i++){const h=t[i];if(o){if(h==='"'){if(t[i+1]==='"'){c+='"';i++}else o=false}else c+=h}else if(h==='"'&&c==='')o=true;else if(h==='\t'){r.push(c);c=''}else if(h==='\n'){r.push(c);R.push(r);r=[];c=''}else if(h!=='\r')c+=h}r.push(c);R.push(r);return R}
+function load(t){const R=tsv(t),k0=R.findIndex(r=>r.includes('المعرّف')&&r.includes('الاسم')),H=R[k0],K=Object.fromEntries(Object.entries(ST).map(([k,v])=>[v,k])),n=v=>v&&num(v)!=null?String(num(v)):'';let a=0,u=0;
+ R.slice(k0+1).forEach((r,i)=>{const g=h=>(r[H.indexOf(h)]||'').trim(),id=g('المعرّف')||'s'+i;if(!/^[\w-]+$/.test(id)||!g('الاسم'))return;
+  const pr=num(g('السعر في شيت العمل')),l=g('حساب تيك توك'),old=get(id),c={id,row:Number(g('السطر في DEC 26'))||200+i,name:g('الاسم'),type:g('النوع')||'UGC',phone:tel(g('رقم الواتساب')),link:/^https:\/\//.test(l)?l:'',price:pr,kind:pr!=null?'follow':g('الرسالة').includes('أرسلنا لك سابقًا')?'remind':'new',flag:l?'':'لا يوجد رابط صحيح لهذا الشخص.'};
+  if(old){Object.assign(old,c);u++}else{C.push(c);a++}put('people/'+id,c);
+  if(!P[id]){P[id]={stage:K[g('الحالة')]||'todo',phone:c.phone,link:c.link,first:n(g('السعر الأول')),offer:n(g('السعر المعروض')),last:n(g('آخر سعر')),out:g('المخرجات'),orderNo:g('رقم الطلب'),video:g('رابط الفيديو'),code:g('Spark code'),note:g('ملاحظات')};put('progress/'+id,P[id])}});
+ return `من الشيت: أُضيف ${a} وحُدّث ${u}.`}
+// ---------- views
+const ago=t=>{const d=Math.floor((Date.now()-t)/DAY);return !t?'':d<1?'اليوم':d===1?'أمس':`قبل ${d} أيام`};
+const row=c=>{const x=p(c);return `<button class="p" data-go="p" data-id="${E(c.id)}"><b>${E(c.name)}</b><small>${x.stage==='todo'?(x.phone?'واتساب':'تيك توك'):ST[x.stage]+(at(x)?'، '+ago(at(x)):'')}</small></button>`};
+const backup=()=>{const t=store['settings/backup']||0,n=store['settings/changes']||0;return C.length&&n>=10&&Date.now()-t>DAY};
+function today(){const n=sentToday(),w=C.filter(c=>bucket(c)==='wait').length,L=Object.keys(B).map(b=>[b,inB(b)]).filter(([,l])=>l.length);
+ return `<h1>شغلك اليوم</h1>${C.length?`<p class="dim">أرسلت ${n} رسالة اليوم من ${LIMIT} مقترحة</p><div class="bar"><i style="width:${Math.min(100,n/LIMIT*100)}%"></i></div>${n>=LIMIT?'<p class="warn">يكفي اليوم. كثرة الرسائل المتشابهة قد تعرّض حسابك للتقييد.</p>':''}`:''}
+ ${backup()?'<div class="warn hd"><span>عندك شغل غير محفوظ في نسخة احتياطية.</span><button data-a="backup">احفظ نسخة</button></div>':''}
+ ${C.length?'':'<div class="card"><h2>ابدأ بإضافة الناس</h2><p>الصق روابط تيك توك أو جدول الشيت الخاص، وكلهم يدخلون مرة واحدة.</p><button class="go big full" data-go="add">إضافة</button></div>'}
+ ${L.map(([b,l])=>`<section class="card"><div class="hd"><h2>${B[b][0]}</h2><span class="n">${l.length}</span></div><p class="dim">${B[b][1]}</p>${l.slice(0,more[b]?999:3).map(row).join('')}${l.length>3?`<button class="txt" data-a="more" data-b="${b}">${more[b]?'عرض أقل':'عرض الكل'}</button>`:''}${b==='fresh'?`<button class="go big full" data-go="p" data-id="${E(l[0].id)}">ابدأ الإرسال</button>`:''}</section>`).join('')}
+ ${C.length&&!L.length?'<div class="card"><h2>خلصت شغل اليوم</h2><p>ما فيه أحد يحتاج شيء منك الآن.</p></div>':''}
+ ${w?`<p class="dim" style="margin-top:16px">${w} ننتظر ردهم. يرجعون هنا تلقائيًا إذا تأخروا.</p>`:''}`}
+const FL={all:['الكل',()=>1],todo:['لم نراسلهم',s=>s==='todo'],sent:['بانتظار الرد',s=>s==='sent'],nego:['تفاوض',s=>s==='nego'||s==='pending'],work:['المنتج والفيديو',s=>['approved','order','video','ready'].includes(s)],done:['منشور',s=>s==='done'],no:['لم يتم',s=>s==='no']};
+const found=()=>C.filter(c=>FL[filter][1](p(c).stage)&&(!q||(c.name+' '+p(c).phone+' '+handle(p(c).link)).toLowerCase().includes(q.toLowerCase())));
+const plist=()=>found().map(row).join('')||'<p class="dim">لا يوجد أحد هنا.</p>';
+const people=()=>`<h1>الأشخاص</h1><input id="q" type="search" value="${E(q)}" placeholder="ابحث بالاسم أو الرقم أو الحساب" aria-label="بحث" style="margin-top:12px"><div class="chips">${Object.entries(FL).map(([k,[t,f]])=>`<button data-a="filter" data-b="${k}" aria-pressed="${k===filter}">${t} ${C.filter(c=>f(p(c).stage)).length}</button>`).join('')}</div><div class="card" id="plist">${plist()}</div>`;
+const addv=()=>`<h1>إضافة أشخاص</h1><div class="card"><label for="many" style="margin:0">الصق رابطًا واحدًا أو عدة روابط، كل شخص في سطر</label><textarea id="many" placeholder="https://www.tiktok.com/@name&#10;@name2 سارة 0551234567">${E(addText)}</textarea><p class="dim">تقدر تكتب الاسم ورقم الواتساب بجانب الرابط. ولو نسخت جدول «القائمة» من الشيت، الصقه هنا أيضًا.</p><button class="go big full" data-a="add">أضفهم</button></div>${result?`<div class="card" role="status">${result}</div>`:''}`;
+const fld=(c,k,t,h='')=>{const x=p(c);return `<label>${t}<input id="f-${k}" data-f="${k}" value="${E(k==='name'?c.name:k==='phone'&&x.phone?'+'+x.phone:x[k])}" ${h}></label>`};
+const N='inputmode="decimal"',L='dir="ltr"';
+function person(){const c=get(arg);if(!c)return '<h1>غير موجود</h1><button class="full" data-go="today">ارجع لليوم</button>';
+ const x=p(c),s=x.stage,k=key(c),m=draft[c.id]??msg(c),wa=x.phone,safe=/^https:\/\//.test(x.link||''),url=wa?`https://wa.me/${wa}?text=${encodeURIComponent(m)}`:safe?x.link:'',end=s==='no';
+ const b=(a,t,g)=>`<button data-a="${a}" class="${g?'go':''}">${t}</button>`,rep=b('gift','وافق على المنتج')+b('paidask','يبي مقابل مادي')+b('no','اعتذر')+b('snooze','ذكّرني بعد 3 أيام');
+ const A={todo:`<details class="card"><summary>ردّ عليك من قبل؟</summary><div class="g2">${rep}</div></details>`,sent:rep,
+  nego:(x.wait?b('reply','وصل رد جديد',1):'')+b('final','هذا آخر سعر',!x.wait)+b('gift','وافق على المنتج فقط')+b('no','ما اتفقنا')+b('snooze','ذكّرني بعد 3 أيام'),
+  pending:b('approve',`أعتمد ${E(x.last||'—')} ريال`,1)+b('back','نكمل التفاوض')+b('no','أرفض السعر'),approved:b('order','أرسلت المنتج'),order:b('video','وصل الفيديو',1)+b('snooze','ذكّرني بعد 3 أيام'),
+  video:b('ready','أعتمد الفيديو',1)+b('redo','يحتاج تعديل'),ready:b('done','تم النشر',1),done:b('reopen','إعادة فتح'),no:b('reopen','إعادة فتح')}[s];
+ const now={nego:fld(c,'first','السعر الذي طلبه',N)+fld(c,'offer','السعر الذي تعرضه',N)+fld(c,'last','آخر سعر وصلتم له',N)+fld(c,'out','المطلوب','placeholder="فيديو UGC واحد"'),approved:fld(c,'out','المطلوب','placeholder="فيديو UGC واحد"')+fld(c,'orderNo','رقم الطلب',L),order:fld(c,'orderNo','رقم الطلب',L)+fld(c,'dueDate','موعد الفيديو','type="date"'),video:fld(c,'video','رابط الفيديو',L),ready:fld(c,'video','رابط الفيديو',L)+fld(c,'code','Spark code',L),done:fld(c,'video','رابط الفيديو',L)+fld(c,'code','Spark code',L)}[s]||'';
+ const rest=[['name','الاسم'],['phone','رقم الواتساب','inputmode="tel" '+L],['link','رابط الحساب',L],['first','السعر الذي طلبه',N],['offer','السعر الذي تعرضه',N],['last','آخر سعر',N],['out','المطلوب'],['orderNo','رقم الطلب',L],['dueDate','موعد الفيديو','type="date"'],['video','رابط الفيديو',L],['code','Spark code',L]].filter(f=>!now.includes(`id="f-${f[0]}"`)&&!(f[0]==='phone'&&!wa&&s!=='no'));
+ const O=options(c);
+ return `<div class="hd"><button class="txt" data-go="today">رجوع لليوم</button>${safe?`<a class="txt b" target="_blank" rel="noopener" href="${E(x.link)}">حساب تيك توك</a>`:''}</div>
+ <h1>${E(c.name)}</h1><p class="dim">${E(c.type)}، ${ST[s]}${x.deal==='gift'?'، منتج فقط':x.deal==='paid'?`، ${E(x.last)} ريال`:''}${c.price?`، السعر في شيت العمل ${E(c.price)} ريال`:''}</p>
+ ${end?'':`<ol class="steps">${['رسالة','رد','اتفاق','المنتج','الفيديو'].map((t,i)=>`<li class="${i<=STEP[s]?'on':''} ${i===STEP[s]?'now':''}">${t}</li>`).join('')}</ol>`}
+ ${s==='sent'&&(x.count||0)>=3?'<p class="warn">أرسلنا 3 رسائل بدون رد. الأفضل تختار «اعتذر» وتنتقل لغيره.</p>':''}${!wa&&!safe?'<p class="warn">ما فيه رقم ولا رابط. أضف واحدًا منهما.</p>':''}
+ ${s==='nego'?`<div class="card"><h2>التفاوض</h2><div class="g2">${now}</div></div>`:''}
+ ${end?'':`<div class="card"><h2>${E(T[k][0])}</h2>${O.length>1?`<div class="chips">${O.map((o,i)=>`<button data-a="pick" data-b="${o}" aria-pressed="${o===k}">${o.startsWith('first')?'نص '+o.slice(-1):E(T[o][0])}</button>`).join('')}</div>`:''}<textarea id="msg" aria-label="نص الرسالة" style="margin-top:10px">${E(m)}</textarea>
+ ${wa?'':fld(c,'phone','إذا عندك رقم الواتساب، اكتبه هنا','inputmode="tel" '+L)}
+ ${url?`<a id="open" class="b big full ${opened[c.id]?'':'go'}" target="_blank" rel="noopener" href="${E(url)}">${wa?'افتح واتساب بالرسالة':'انسخ الرسالة وافتح تيك توك'}</a>`:''}<button data-a="sent" class="big full ${opened[c.id]?'go':''}">أرسلتها، التالي</button></div>`}
+ ${s==='todo'?A:`<div class="card"><h2>${s==='pending'||s==='video'?'قرارك':'وش صار بعدها؟'}</h2>${s!=='nego'&&now?`<div class="g2">${now}</div>`:''}<div class="g2">${A}</div></div>`}
+ <div class="card"><details><summary>كل البيانات</summary><div class="g2">${rest.map(f=>fld(c,...f)).join('')}</div>${fld(c,'note','ملاحظات')}<button class="txt" data-a="del">حذف من القائمة</button></details>
+ ${x.log?.length?`<details><summary>السجل</summary><ul id="log">${x.log.slice().reverse().map(l=>`<li>${stamp(new Date(l.t))}: ${E(l.e)}</li>`).join('')}</ul></details>`:''}</div>
+ ${bucket(c)==='fresh'&&inB('fresh').length>1?'<button class="txt" data-a="skip">تخطّه الآن</button>':''}`}
+function moreV(){const S=f=>C.filter(c=>f(p(c))),t=store['settings/backup'];
+ return `<h1>المزيد</h1><section class="card"><h2>أرقام الحملة</h2><dl>${[['إجمالي المؤثرين',C.length],['المهتمون',S(x=>['nego','pending',...OK].includes(x.stage)).length],['المفاوضات',S(x=>x.stage==='nego').length],['بانتظار اعتمادك',S(x=>x.stage==='pending').length],['اتفاق بالمنتج فقط',S(x=>OK.includes(x.stage)&&x.deal==='gift').length],['الميزانية المعتمدة',S(x=>OK.includes(x.stage)).reduce((a,c)=>a+(num(p(c).last)||0),0).toLocaleString('en')+' ريال'],['فيديوهات منتظرة',S(x=>['approved','order'].includes(x.stage)).length],['فيديوهات منشورة',S(x=>x.stage==='done').length]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>
+ <section class="card"><h2>آخر اليوم</h2><p class="dim">انسخ الجدول وأرسله لـClaude ليحدّث الشيت الخاص.</p><button class="go full" data-a="table">نسخ الجدول كاملًا</button></section>
+ <section class="card"><h2>نسخة احتياطية</h2><p class="dim">شغلك محفوظ في هذا المتصفح فقط. الملف فيه أرقام الناس، فلا تشاركه. آخر نسخة: ${t?ago(t):'لا يوجد'}.</p><div class="g2"><button data-a="backup">احفظ نسخة</button><button data-a="pickfile">استرجع نسخة</button></div><input id="file" type="file" accept=".json,application/json" hidden></section>
+ <section class="card"><h2>نصوص الرسائل</h2><p class="dim">عدّل أي نص ويتغير للكل. اترك الكلمات التي بين { } مثل ما هي.</p>${Object.entries(T).map(([k,[n,d]])=>`<details><summary>${n}</summary><textarea data-t="${k}" aria-label="${n}">${E(TT[k]??d)}</textarea><button class="txt" data-a="reset" data-b="${k}">ارجع للنص الأصلي</button></details>`).join('')}</section>`}
+const V={today,people,add:addv,more:moreV,p:person};
+const fit=()=>{const m=$('#msg');if(m){m.style.height='auto';m.style.height=m.scrollHeight+4+'px'}};document.fonts?.ready.then(()=>fit());
+function draw(){$('#app').innerHTML=V[view]();fit();$('#nav').innerHTML=[['today','اليوم'],['people','الأشخاص'],['add','إضافة'],['more','المزيد']].map(([k,t])=>`<button data-go="${k}" aria-pressed="${k===view||k==='today'&&view==='p'}">${t}</button>`).join('')}
+function route(){const [v,a]=location.hash.slice(1).split('/');view=V[v]?v:'today';arg=a||'';if(view!=='add')result='';draw();scrollTo(0,0)}
+// ---------- events
 const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{return false}};
-$('#tabs').onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;cur=null;draw()}};
-$('#q').oninput=list;
-$('#list').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;cur=b.dataset.id;const c=C.find(x=>x.id===cur);if(!inTab(c,tab))tab='all';draw();scrollTo(0,0)};
+const table=()=>{const H=['المعرّف','الاسم','النوع','حساب تيك توك','رقم الواتساب','الحالة','السعر الأول','السعر المعروض','آخر سعر','المخرجات','رقم الطلب','رابط الفيديو','Spark code','ملاحظات','آخر تحديث','الاتفاق'],cl=v=>{v=String(v??'').replace(/[\t\r\n]+/g,' ');return /^[=+\-@]/.test(v)?"'"+v:v};
+ return [H,...C.map(c=>{const x=p(c);return[c.id,c.name,c.type,x.link,x.phone,ST[x.stage],x.first,x.offer,x.last,x.out,x.orderNo,x.video,x.code,x.note,x.upd,x.deal==='gift'?'منتج فقط':x.deal==='paid'?'مدفوع':'']})].map(r=>r.map(cl).join('\t')).join('\n')};
+document.addEventListener('click',async e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go,g.dataset.id);return}
+ const c=view==='p'?get(arg):null;
+ if(e.target.id==='open'){if(!p(c).phone){const m=$('#msg').value;copy(m).then(o=>toast(o?'نُسخت الرسالة، الصقها في المحادثة.':'انسخ الرسالة يدويًا من المربع.'))}opened[c.id]=1;setTimeout(()=>{$('#open')?.classList.remove('go');$('[data-a=sent]')?.classList.add('go')},300);return}
+ const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,b=el.dataset.b;
+ if(a==='more'){more[b]=!more[b];draw()}
+ if(a==='filter'){filter=b;draw()}
+ if(a==='add'){const t=$('#many').value;if(!t.trim()){toast('الصق رابطًا أولًا.');return}
+  if(t.includes('المعرّف')&&t.includes('\t')){result=E(load(t));addText=''}else{const r=addMany(t);addText=r.bad.join('\n');result=`<h2>أُضيف ${r.ok.length}</h2>${r.ok.length?`<p>${r.ok.map(E).join('، ')}</p>`:''}${r.dup.length?`<p>موجودون من قبل ولم يتكرروا: ${r.dup.map(E).join('، ')}</p>`:''}${r.bad.length?`<p class="warn">${r.bad.length} سطر ما فيه رابط ولا رقم. تركته لك في المربع لتصححه.</p>`:''}`}
+  if(C.length)result+='<button class="full" data-go="today">روح لشغل اليوم</button>';draw()}
+ if(a==='table')toast(await copy(table())?'نُسخ الجدول. الصقه لـClaude.':'تعذّر النسخ في هذا المتصفح.');
+ if(a==='backup'){const u=URL.createObjectURL(new Blob([JSON.stringify(store)],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='mersal-'+stamp().slice(0,10)+'.json';l.click();setTimeout(()=>URL.revokeObjectURL(u),6e4);put('settings/backup',Date.now());put('settings/changes',0);draw();toast('جهّزنا ملف النسخة. احتفظ به في مكان خاص.')}
+ if(a==='pickfile')$('#file').click();
+ if(a==='reset'){delete TT[b];TT={...TT};put('settings/texts',TT);if(b.startsWith('first'))put('settings/first',undefined);$(`[data-t=${b}]`).value=T[b][1];toast('رجع النص الأصلي.')}
+ if(!c)return;const x=p(c);
+ if(a==='pick'){pick[c.id]=b;delete draft[c.id];draw()}
+ if(a==='skip'){const l=inB('fresh'),i=l.indexOf(c);go('p',l[(i+1)%l.length].id)}
+ if(a==='sent'){const m=$('#msg').value;if(m.includes('____')){toast(key(c)==='paid'?'اكتب السعر أولًا.':'اكتب السعر الذي تعرضه أولًا.');$('#f-offer')?.focus();return}
+  const s=x.stage;act(c,{count:['todo','sent'].includes(s)?(x.count||0)+1:x.count,sentAt:Date.now(),wait:true,stage:s==='todo'?'sent':s==='approved'?'order':s},'أُرسلت: '+T[key(c)][0],s!=='pending'&&s!=='video')}
+ if(a==='snooze')act(c,{remindAt:Date.now()+3*DAY,stage:x.stage==='todo'?'sent':x.stage},'تذكير بعد 3 أيام',true);
+ if(a==='final'){if(num(x.last)==null){toast('اكتب آخر سعر وصلتم له.');$('#f-last').focus();return}act(c,{stage:'pending'},'آخر سعر للاعتماد: '+x.last)}
+ if(a==='approve'){if(num(x.last)==null){toast('ما فيه سعر. ارجع للتفاوض واكتبه.');return}act(c,{stage:'approved',deal:'paid',approvedAt:Date.now()},'اعتُمد السعر: '+x.last)}
+ if(a==='del'){const o=P[c.id];C=C.filter(z=>z!==c);delete P[c.id];const s=store['people/'+c.id];put('people/'+c.id);put('progress/'+c.id);toast('حُذف '+c.name,()=>{C.push(c);put('people/'+c.id,s);restore(c,o);$('#toast').hidden=true;go('p',c.id)});go('people')}
+ const G={gift:[{stage:'approved',deal:'gift',last:'',approvedAt:Date.now()},'وافق على المنتج'],paidask:[{stage:'nego',wait:false,deal:''},'طلب مقابل مادي'],reply:[{wait:false},'وصل رد'],back:[{stage:'nego',wait:false},'استمر التفاوض'],no:[{stage:'no'},'أُغلق'],order:[{stage:'order',wait:true},'أُرسل المنتج'],video:[{stage:'video'},'وصل الفيديو'],ready:[{stage:'ready',wait:false},'اعتُمد الفيديو'],redo:[{stage:'order',wait:true},'الفيديو يحتاج تعديل'],done:[{stage:'done'},'نُشر الفيديو'],reopen:[{stage:'nego',wait:false,deal:''},'أُعيد فتحه']}[a];
+ if(G){act(c,...G);if(a==='redo'){pick[c.id]='edit';draw()}}});
 $('#toast button').onclick=()=>undo?.();
-$('#tsv').onclick=async()=>{if(!C.length)return;const r=rows(),k=Object.keys(r[0]),cl=v=>{v=String(v).replace(/[\t\r\n]+/g,' ');return /^[=+\-@]/.test(v)?"'"+v:v};toast(await copy([k,...r.map(o=>k.map(z=>o[z]))].map(a=>a.map(cl).join('\t')).join('\n'))?'نُسخ الجدول. افتح ورقة جديدة والصقه.':'تعذّر النسخ في هذا المتصفح.')};
-$('#card').oninput=e=>{const fk=e.target.dataset.k;if(fk)form[fk]=e.target.value;if(e.target.id==='tpl')form.tpl=e.target.value;if(e.target.id!=='msg')return;draft[cur]=e.target.value;const c=C.find(x=>x.id===cur),w=p(c).phone,o=$('#open');if(w&&o)o.href=`https://wa.me/${w}?text=${encodeURIComponent(e.target.value)}`};
-$('#card').onchange=e=>{const k=e.target.dataset.f;if(!k)return;const c=C.find(x=>x.id===cur);let v=e.target.value.trim();
- if(k==='phone'&&v){v=tel(v);if(!v){toast('الرقم غير صحيح. مثال: 05xxxxxxxx');return}const d=C.find(o=>o.id!==c.id&&p(o).phone===v);if(d)toast('هذا الرقم مسجّل أيضًا باسم '+d.name)}
- if(['first','last','offer'].includes(k)&&v){const n=num(v);if(n==null){toast('اكتب السعر رقمًا.');return}v=String(n)}
- if(k==='link'&&v&&!/^https:\/\//.test(v)){toast('الرابط يبدأ بـ https://');return}
- if(k==='last'&&['approved','order','video','ready','done'].includes(p(c).stage)){toast('السعر معتمد. استخدم «تراجع» أو أعد فتح التفاوض لتغييره.');e.target.value=p(c).last||'';return}
- const ch={[k]:v};if(k==='first'&&!p(c).last)ch.last=v;save(c,ch,e.target.parentNode.firstChild.textContent.trim()+': '+(v||'حُذف'));
- delete draft[c.id];const a=e.relatedTarget;setTimeout(()=>{const f=document.activeElement?.id;draw();if(f?.startsWith('f-'))$('#'+f)?.focus()},150)};
-$('#sync').onclick=e=>{if(e.target.id==='syncb')syncAll()};
-$('#card').onclick=e=>{const nn=e.target.dataset.n,h=e.target.dataset.h;if(nn){const g=SG.find(z=>z.h===h);
- if(nn==='add'&&add({link:form.link||'',name:form.name,phone:form.phone})){form={tpl:form.tpl};draw()}
- if(nn==='imp')load($('#imp').value);
- if(nn==='take'){add({link:'https://www.tiktok.com/@'+h,name:g.name});draw()}
- if(nn==='hide'){hide[h]=1;wr('settings/hide',{...hide});draw()}
- if(nn==='tpl'){const t=$('#tpl').value.trim();t?setTpl(t):toast('اكتب نص الرسالة أولًا.')}
- if(nn==='reset')setTpl('');return}
- const c=C.find(x=>x.id===cur);if(!c)return;const x=p(c);
- if(e.target.id==='open'){if(!x.phone)copy($('#msg').value).then(o=>toast(o?'نُسخت الرسالة. الصقها في المحادثة.':'انسخ الرسالة يدويًا من المربع.'));return}
- const a=e.target.dataset.a;if(!a)return;
- if(a==='sent')act(c,{count:(x.count||0)+1,sentAt:Date.now(),stage:x.stage==='todo'?'sent':x.stage==='approved'?'order':x.stage},'أُرسلت رسالة',true);
- if(a==='skip'){const L=items(tab),k=L.findIndex(y=>y.id===c.id);cur=L[(k+1)%L.length].id;draw();scrollTo(0,0)}
- if(a==='reply'){tab='nego';act(c,{stage:'nego'},'وصل رد');$('#f-first')?.focus()}
- if(a==='final'){if(num(x.last)==null){toast('اكتب آخر سعر أولًا.');$('#f-last').focus();return}tab='pending';act(c,{stage:'pending'},'رُفع آخر سعر للاعتماد: '+x.last)}
- if(a==='approve'){if(num(x.last)==null){toast('لا يوجد سعر لاعتماده.');return}tab='work';act(c,{stage:'approved',approvedAt:Date.now()},'اعتُمد السعر: '+x.last)}
- const G={back:['nego','استمر التفاوض'],no:['no','أُغلق دون اتفاق'],order:['order','بدأ طلب المنتج'],video:['video','وصل الفيديو'],ready:['ready','اعتُمد الفيديو'],redo:['order','الفيديو يحتاج تعديل'],done:['done','نُشر الفيديو'],reopen:['nego','أُعيد فتحه']}[a];
- if(G)act(c,{stage:G[0]},G[1])};
-addEventListener('claude:export',e=>e.detail.setRows('#list',rows()));
-window.claude?.hot?.snapshot(()=>({tab,cur,draft,form}));
-const boot=async d=>{tab=d?.tab||tab;cur=d?.cur||null;draft=d?.draft||{};form=d?.form||{};
- C=JSON.parse($('#people').textContent);draw();
- for(const [k,v] of Object.entries(store)){const id=k.split('/')[1];if(k.startsWith('people/')&&!C.some(c=>c.id===id))C.push({...v,id});if(k.startsWith('progress/'))P[id]=v;if(k==='settings/first')tpl=v.text||'';if(k==='settings/hide')hide=v}
- if(!C.length)tab='add';ready=true;draw();status(okLS?'التغييرات محفوظة على هذا الجهاز فقط':'الحفظ غير متاح في هذا المتصفح')};
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){q=t.value.trim();$('#plist').innerHTML=plist()}if(t.id==='many')addText=t.value;
+ if(t.id==='msg'){draft[arg]=t.value;link();fit()}});
+function link(){const w=p(get(arg)).phone,o=$('#open');if(w&&o)o.href=`https://wa.me/${w}?text=${encodeURIComponent($('#msg').value)}`}
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.t){const v=t.value.trim();if(!v){toast('النص فارغ، لم يُحفظ.');return}TT={...TT,[t.dataset.t]:v};put('settings/texts',TT);draft={};toast('حُفظ النص.')}
+ if(t.id==='file'&&t.files[0])t.files[0].text().then(s=>{const n=JSON.parse(s),K=Object.keys(n);if(!K.some(k=>k.startsWith('people/'))||K.some(k=>!/^(people|progress|settings)\/[\w-]+$/.test(k)))throw 0;const old=store;store=n;put('settings/changes',0);hydrate();draw();toast('رجعت النسخة: '+C.length+' شخص.',()=>{store=old;put('settings/changes',old['settings/changes']||0);hydrate();$('#toast').hidden=true;draw()})}).catch(()=>toast('هذا الملف ليس نسخة من مرسال.'));
+ const k=t.dataset.f;if(!k)return;const c=get(arg);let v=t.value.trim();const bad=m=>{toast(m);t.value=k==='name'?c.name:p(c)[k]||''};
+ if(k==='name'){if(!v)return bad('الاسم مطلوب.');c.name=v;put('people/'+c.id,c);$('h1').textContent=v}
+ if(k==='phone'&&v){v=tel(v);if(!v)return bad('الرقم غير صحيح. مثال: 05xxxxxxxx');const d=C.find(o=>o!==c&&p(o).phone===v);if(d)toast('انتبه: الرقم مسجّل أيضًا باسم '+d.name)}
+ if(['first','last','offer'].includes(k)){if(k==='last'&&OK.includes(p(c).stage))return bad('السعر معتمد. أعد فتح التفاوض لتغييره.');if(v){const n=num(v);if(n==null)return bad('اكتب السعر رقمًا.');v=String(n)}}
+ if(k==='link'&&v&&!/^https:\/\//.test(v))return bad('الرابط يبدأ بـ https://');
+ const had=key(c);if(k!=='name')save(c,{[k]:v},t.parentNode.firstChild.textContent.trim()+': '+(v||'حُذف'));
+ if(k==='phone'||k==='link'){setTimeout(()=>view==='p'&&draw(),350);return}
+ if($('#msg')&&draft[c.id]==null){const n=key(c);if(n!==had)setTimeout(()=>{if(view!=='p')return;const f=document.activeElement?.id;draw();if(f?.startsWith('f-'))$('#'+f)?.focus()},350);else{$('#msg').value=msg(c);link();fit()}}});
+addEventListener('hashchange',route);
+addEventListener('storage',e=>{if(e.key===LS){readLS();hydrate();if(!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))draw()}});
+readLS();hydrate();route();navigator.storage?.persist?.().catch(()=>{});if(!okLS)toast('الحفظ غير متاح في هذا المتصفح.');
 }</script></body></html>
